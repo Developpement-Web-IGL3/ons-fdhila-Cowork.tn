@@ -1,0 +1,13 @@
+# Dépendances et compilation
+node_modules/
+dist/
+.angular/
+
+# Secrets et données locales
+.env
+backend/data/*.db*
+
+# Divers
+*.log
+.DS_Store
+Thumbs.db

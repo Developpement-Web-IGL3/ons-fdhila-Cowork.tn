@@ -1,0 +1,130 @@
+# CoWorkTN — Réservation de salles de coworking
+
+> **Auteur :** NOM Prénom  ·  **Matière :** Développement Angular  ·  **Année :** 2026-2027
+> **Dépôt :** `nom-prenom-reservation-salles`
+
+Application web de réservation de salles de coworking en Tunisie : les membres consultent 50 salles issues d'**espaces de coworking réels** (Grand Tunis, Sousse, Sfax, Monastir),
+vérifient les disponibilités, réservent un créneau (le prix tient compte de leur abonnement) et gèrent leurs
+réservations ; l'administrateur gère les salles, les formules d'abonnement et toutes les réservations.
+
+## Technologies
+
+| Partie | Technologies |
+|---|---|
+| Frontend | Angular 21 (composants standalone, Signals, formulaires réactifs, `HttpClient`, routage à chargement différé, guards, interceptors, directive personnalisée `appReveal`) · polices Newsreader et Inter auto-hébergées |
+| Backend | Node.js 22, Express 5, SQLite (`better-sqlite3`), JWT, documentation Swagger UI |
+| Déploiement | Docker et Docker Compose (Nginx pour servir le frontend) |
+| Tests | `node:test` (backend), Vitest (frontend) |
+
+## Structure du dépôt
+
+```
+nom-prenom-reservation-salles/
+├── README.md                 ← ce fichier
+├── docker-compose.yml        ← lance API + frontend ensemble
+├── .env.example              ← modèle de configuration
+├── frontend/                 ← application Angular + Dockerfile + nginx.conf
+├── backend/                  ← API REST Express/SQLite + Dockerfile
+├── docs/                     ← architecture, API, guide utilisateur, Docker
+├── rapport/                  ← rapport du projet
+└── presentation/             ← plan et support de soutenance
+```
+
+## Lancer le projet
+
+### Option A : avec Docker (recommandé, une seule commande)
+
+Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop) démarré.
+
+```bash
+docker compose up --build
+```
+
+| Service | Adresse |
+|---|---|
+| Application | http://localhost:4200 |
+| API | http://localhost:5000 |
+| Swagger UI | http://localhost:5000/swagger |
+
+Arrêter : `docker compose down` · Arrêter et effacer la base : `docker compose down -v`.
+Le premier build peut durer plusieurs minutes (téléchargement des dépendances).
+
+### Option B : sans Docker (développement)
+
+Prérequis : Node.js 22 ou plus. Deux terminaux :
+
+```bash
+# Terminal 1 : API
+cd backend
+npm install
+npm run dev
+
+# Terminal 2 : frontend
+cd frontend
+npm install
+npm start
+```
+
+Puis ouvrir http://localhost:4200.
+
+## Salles réelles et tarifs
+
+Chaque salle porte : espace de coworking, zone, ville, quartier, adresse, courte description, coordonnées, image propre et
+origine du tarif (**réel** ou **estimé**). Voir [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md).
+Une base créée avec l'ancienne version est **migrée automatiquement** (mêmes id, réservations conservées). Pour repartir de zéro : `docker compose down -v`.
+Le dossier `tools/generer-donnees-salles/` régénère les 50 illustrations (`node images.js <dossier>`).
+
+## Salles réelles et tarifs
+
+Chaque salle porte : espace de coworking, zone, ville, quartier, adresse, courte description, coordonnées, image propre et
+origine du tarif (**réel** ou **estimé**). Voir [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md).
+Une base créée avec l'ancienne version est **migrée automatiquement** (mêmes id, réservations conservées). Pour repartir de zéro : `docker compose down -v`.
+Le dossier `tools/generer-donnees-salles/` régénère les 50 illustrations (`node images.js <dossier>`).
+
+## Comptes de démonstration
+
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@coworktn.tn` | `Admin123!` |
+| Membre (abonnement Pro) | `sarra@example.tn` | `Membre123!` |
+| Membre (sans abonnement) | `ahmed@example.tn` | `Membre123!` |
+
+La base SQLite est créée automatiquement au premier démarrage (50 salles, 3 formules, 3 comptes, réservations de démonstration).
+
+## Fonctionnalités
+
+**Membre** : liste des salles filtrable par zone, type, capacité et recherche · détail avec description, adresse et carte · disponibilités par créneau · réservation avec calcul du prix et réduction d'abonnement ·
+modification et annulation de ses réservations · consultation des abonnements · inscription et connexion.
+
+**Administrateur** : CRUD des salles · CRUD des formules d'abonnement · consultation et gestion de toutes les réservations.
+
+**Techniques** : routes protégées (guards `authGuard` et `roleGuard`) · jeton JWT ajouté par un interceptor ·
+gestion centralisée des erreurs · validations côté client et côté serveur · pages d'erreur 404.
+
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md) | Les 50 salles réelles, sources, règles de tarif |
+| [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md) | Les 50 salles réelles, sources, règles de tarif |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, base de données, organisation du code |
+| [docs/API.md](docs/API.md) | Routes de l'API REST |
+| [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md) | Utilisation de l'application |
+| [docs/DOCKER.md](docs/DOCKER.md) | Explication des fichiers Docker |
+| [docs/DEMARRAGE-SANS-DOCKER.md](docs/DEMARRAGE-SANS-DOCKER.md) | Lancement avec npm |
+| [rapport/RAPPORT.md](rapport/RAPPORT.md) | Rapport du projet |
+| [presentation/PLAN-PRESENTATION.md](presentation/PLAN-PRESENTATION.md) | Plan de la soutenance |
+
+## Tests
+
+```bash
+cd backend  && npm test          # 45 tests (tarification, validation, authentification, API)
+cd frontend && npm run test:ci   # tests unitaires Angular (Vitest)
+```
+
+## Vérifier le déploiement Docker
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\verifier-deploiement.ps1   # Windows
+./verifier-deploiement.sh                                             # Linux / macOS / Git Bash
+```

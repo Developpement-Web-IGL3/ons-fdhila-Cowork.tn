@@ -1,0 +1,39 @@
+# Lancement de tout le projet :   docker compose up --build
+#   Application  : http://localhost:4200
+#   API          : http://localhost:5000          (Swagger UI : http://localhost:5000/swagger)
+
+services:
+  api:
+    build: ./backend
+    container_name: coworktn-api
+    restart: unless-stopped
+    environment:
+      PORT: "5000"
+      DB_PATH: /app/data/coworktn.db
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:4200}
+      # Valeur de démonstration : définissez JWT_SECRET dans un fichier .env pour un vrai déploiement
+      JWT_SECRET: ${JWT_SECRET:-secret-de-demonstration-a-changer}
+      JWT_DUREE_HEURES: ${JWT_DUREE_HEURES:-8}
+    ports:
+      - "5000:5000"
+    volumes:
+      - db-data:/app/data          # la base SQLite survit à l'arrêt des conteneurs
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build: ./frontend
+    container_name: coworktn-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy   # le frontend démarre quand l'API répond
+    ports:
+      - "4200:80"
+
+volumes:
+  db-data:
