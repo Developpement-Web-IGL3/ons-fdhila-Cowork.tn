@@ -1,7 +1,0 @@
-node_modules
-dist
-.angular
-.vscode
-.git
-npm-debug.log
-*.bat

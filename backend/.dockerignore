@@ -1,9 +1,0 @@
-node_modules
-data
-.env
-npm-debug.log
-*.md
-*.bat
-*.ps1
-.git
-.gitignore
