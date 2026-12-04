@@ -193,33 +193,53 @@ gestion centralisée des erreurs · validations côté client et côté serveur 
 | [Rapport du projet](Rapport-CoWorkTN-Ons-FDHILA.docx) | Rapport du projet |
 | [Présentation de la soutenance](CoWorkTN-Presentation-Ons-FDHILA.pptx) | Support de la soutenance |
 
-### Capture de Swagger UI
+### Documentation de l'API (Swagger UI)
 
-L'API est documentée avec Swagger UI, accessible sur http://localhost:5000/swagger.
+L'API est documentée avec Swagger UI, accessible sur http://localhost:5000/swagger. Elle suit la norme OpenAPI 3.0 (version 1.0.0). Les routes marquées d'un cadenas demandent un jeton JWT (bouton **Authorize**) ; les autres sont publiques.
 
-**Vue d'ensemble de l'API**
+**1. Vue d'ensemble**
 
-![Vue d'ensemble de Swagger UI](docs/01-endpoints.png)
+![Vue d'ensemble de l'API](docs/01-endpoints.png)
 
-**Exemple de route GET : liste des abonnements**
+Page d'accueil de la documentation : titre de l'API, description (le prix d'une réservation est calculé côté serveur : durée × tarif horaire, puis réduction de l'abonnement du membre), sélecteur de serveur et bouton **Authorize** pour saisir le jeton JWT. Les routes sont regroupées en cinq sections : Salles, Abonnements, Réservations, Authentification et Membres. La capture montre les routes des réservations (liste, création, détail, modification, suppression et annulation).
 
-![GET /api/abonnements](docs/02-endpoints.png)
+**2. Liste des salles : paramètres**
 
-**Exemple de route POST : création d'une formule (corps de requête et codes de réponse)**
+![GET /api/salles - paramètres](docs/02-endpoints.png)
 
-![POST /api/abonnements](docs/03-endpoints.png)
+Route `GET /api/salles` : elle retourne toutes les salles, avec trois filtres facultatifs : `type` (open-space, bureau-prive ou salle-reunion), `region` (Grand Tunis, Sousse, Sfax ou Monastir) et `capaciteMin`. Le bouton **Try it out** permet de tester la route directement.
 
-**Routes des réservations et de l'authentification**
+**3. Liste des salles : réponses**
 
-![Routes réservations et authentification](docs/04-endpoints.png)
+![GET /api/salles - réponses](docs/03-endpoints.png)
 
-**Routes des membres et schémas**
+Réponses documentées pour cette route : **200** avec un exemple de salle au format JSON (nom, type, capacité, tarif horaire, équipements, image, espace, zone, ville, quartier, coordonnées, origine du tarif et source), et **400** « Données invalides » avec un message et la liste des erreurs.
 
-![Routes membres et schémas](docs/05-endpoints.png)
+**4. Modification d'une salle**
 
-**Schémas de données (Salle, Abonnement, Membre, Reservation...)**
+![PUT /api/salles/{id}](docs/04-endpoints.png)
 
-![Schémas Swagger](docs/06-endpoints.png)
+Route `PUT /api/salles/{id}`, réservée aux administrateurs. Le paramètre `id` est obligatoire (entier dans l'URL) et le corps de la requête, en JSON, est obligatoire aussi. L'exemple fourni montre tous les champs modifiables d'une salle.
+
+**5. Réservations, authentification et membres**
+
+![Routes réservations, authentification et membres](docs/05-endpoints.png)
+
+- **Réservations** : liste, création, détail, modification (`PUT`), suppression définitive (`DELETE`) et annulation (`PATCH /api/reservations/{id}/annuler`). Toutes demandent une connexion.
+- **Authentification** : `POST /api/auth/login` (se connecter) et `POST /api/auth/register` (créer un compte membre) sont publiques ; `GET /api/auth/me` retourne l'utilisateur connecté.
+- **Membres** : liste des membres et détail d'un membre.
+
+**6. Membres et liste des schémas**
+
+![Routes des membres et schémas](docs/06-endpoints.png)
+
+Route `PUT /api/membres/{id}/abonnement` pour choisir ou changer de formule d'abonnement, puis début de la section **Schemas**, qui liste les modèles de données de l'API : Salle, SalleInput, Abonnement, AbonnementInput, Membre, Reservation et ReservationInput.
+
+**7. Schéma d'une salle**
+
+![Schéma Salle](docs/07-endpoints.png)
+
+Détail du modèle `Salle` : chaque champ a son type, s'il peut être vide (`nullable`), ses limites (description de 400 caractères au maximum, latitude entre −90 et 90, longitude entre −180 et 180) et un exemple. Le champ `tarifSource` vaut `reel` (tarif publié par l'espace, à l'heure ou prix du jour ÷ 8) ou `estime` (tarif par défaut du projet).
 
 ## Tests
 
