@@ -1,7 +1,7 @@
 # CoWorkTN — Réservation de salles de coworking
 
-> **Auteur :** NOM Prénom  ·  **Matière :** Développement Angular  ·  **Année :** 2026-2027
-> **Dépôt :** `nom-prenom-reservation-salles`
+> **Auteur :** Ons Fdhila  ·  **Projet Déveleoppment Web ANGULAR***  ·  **Année :** 2026-2027
+> **Dépôt :** `ons-fdhila-reservation-salles`
 
 Application web de réservation de salles de coworking en Tunisie : les membres consultent 50 salles issues d'**espaces de coworking réels** (Grand Tunis, Sousse, Sfax, Monastir),
 vérifient les disponibilités, réservent un créneau (le prix tient compte de leur abonnement) et gèrent leurs

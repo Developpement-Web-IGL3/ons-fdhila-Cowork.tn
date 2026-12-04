@@ -1,0 +1,149 @@
+@if (chargement()) {
+  <p class="empty">Chargement…</p>
+} @else if (erreurChargement()) {
+  <div class="alert alert-danger">{{ erreurChargement() }}</div>
+  <a routerLink="/salles">← Retour aux salles</a>
+} @else if (salle(); as s) {
+  <a [routerLink]="modeModification ? '/mes-reservations' : ['/salles', s.id]">← Retour</a>
+  <h1>{{ modeModification ? 'Modifier ma réservation' : 'Réserver : ' + s.nom }}</h1>
+
+  <div class="layout-2">
+    <!-- ===== Formulaire ===== -->
+    <form class="card" [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+      <p>
+        <strong>{{ s.nom }}</strong>
+        <span class="badge">{{ typeLabels[s.type] }}</span>
+        · {{ s.capacite }} personnes · {{ s.tarifHoraire | tnd }} / h
+      </p>
+
+      @for (message of erreursServeur(); track message) {
+        <div class="alert alert-danger">{{ message }}</div>
+      }
+
+      <div class="form-grid">
+        <div class="form-row full">
+          <label for="date">Date</label>
+          <input
+            id="date"
+            type="date"
+            formControlName="date"
+            [min]="aujourdhui"
+            [class.invalid]="champInvalide(f.date)"
+          />
+          @if (champInvalide(f.date)) {
+            @if (f.date.errors?.['required']) {
+              <div class="error">La date est obligatoire.</div>
+            }
+            @if (f.date.errors?.['datePassee']) {
+              <div class="error">La date ne peut pas être dans le passé.</div>
+            }
+          }
+        </div>
+
+        <div class="form-row">
+          <label for="debut">Heure de début</label>
+          <input
+            id="debut"
+            type="time"
+            formControlName="heureDebut"
+            [class.invalid]="champInvalide(f.heureDebut)"
+          />
+          @if (champInvalide(f.heureDebut)) {
+            <div class="error">L'heure de début est obligatoire.</div>
+          }
+        </div>
+
+        <div class="form-row">
+          <label for="fin">Heure de fin</label>
+          <input
+            id="fin"
+            type="time"
+            formControlName="heureFin"
+            [class.invalid]="champInvalide(f.heureFin)"
+          />
+          @if (champInvalide(f.heureFin)) {
+            <div class="error">L'heure de fin est obligatoire.</div>
+          }
+        </div>
+      </div>
+
+      <!-- Erreurs du groupe (règles entre plusieurs champs) -->
+      @if (erreurGroupe('finAvantDebut')) {
+        <div class="error">L'heure de fin doit être postérieure à l'heure de début.</div>
+      }
+      @if (erreurGroupe('dureeMinimale')) {
+        <div class="error">La durée minimale d'une réservation est de 1 heure.</div>
+      }
+      @if (erreurGroupe('creneauOccupe') && creneauEnConflit; as c) {
+        <div class="error">
+          Ce créneau chevauche une réservation existante ({{ c.debut }} – {{ c.fin }}).
+        </div>
+      }
+
+      <!-- Créneaux déjà occupés pour la date choisie -->
+      @if (f.date.value) {
+        <div class="occupied">
+          <strong>Créneaux déjà occupés ce jour-là :</strong>
+          @if (creneauxAutres().length === 0) {
+            <span> aucun, la salle est libre toute la journée.</span>
+          } @else {
+            @for (c of creneauxAutres(); track c.reservationId) {
+              <span class="badge annulee">{{ c.heureDebut }} – {{ c.heureFin }}</span>
+            }
+          }
+        </div>
+      }
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" [disabled]="form.invalid || envoiEnCours()">
+          {{
+            envoiEnCours()
+              ? 'Envoi…'
+              : modeModification
+                ? 'Enregistrer les modifications'
+                : 'Confirmer la réservation'
+          }}
+        </button>
+        <a class="btn btn-outline" routerLink="/mes-reservations">Annuler</a>
+      </div>
+    </form>
+
+    <!-- ===== Récapitulatif du prix (en direct) ===== -->
+    <aside class="card summary sticky">
+      <h3>Récapitulatif</h3>
+
+      <div class="summary-row">
+        <span>Formule</span>
+        <strong>
+          @if (membreCourant.abonnement(); as a) {
+            {{ a.nom }} (−{{ a.reductionPourcent }} %)
+          } @else {
+            Sans abonnement
+          }
+        </strong>
+      </div>
+
+      @if (dureeMinutes() > 0) {
+        <div class="summary-row">
+          <span>Durée</span><strong>{{ dureeMinutes() | duree }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Tarif horaire</span><strong>{{ s.tarifHoraire | tnd }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Prix brut</span><strong>{{ prix().prixBrut | tnd }}</strong>
+        </div>
+        @if (reductionPourcent() > 0) {
+          <div class="summary-row">
+            <span>Réduction</span><strong>−{{ prix().reduction | tnd }}</strong>
+          </div>
+        }
+        <div class="summary-row summary-total">
+          <span>Total à payer</span><span class="price">{{ prix().prixTotal | tnd }}</span>
+        </div>
+      } @else {
+        <p class="empty">Choisissez une heure de début et de fin pour voir le prix.</p>
+      }
+    </aside>
+  </div>
+}
