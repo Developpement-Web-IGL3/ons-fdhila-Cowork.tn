@@ -112,8 +112,9 @@ gestion centralisée des erreurs · validations côté client et côté serveur 
 | [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md) | Utilisation de l'application |
 | [docs/DOCKER.md](docs/DOCKER.md) | Explication des fichiers Docker |
 | [docs/DEMARRAGE-SANS-DOCKER.md](docs/DEMARRAGE-SANS-DOCKER.md) | Lancement avec npm |
-| [rapport/RAPPORT.md](rapport/RAPPORT.md) | Rapport du projet |
-| [presentation/PLAN-PRESENTATION.md](presentation/PLAN-PRESENTATION.md) | Plan de la soutenance |
+| [Endpoints Swagger](docs/swagger/01-endpoints.png)
+| [rapport/RAPPORT.md](Rapport-CoWorkTN-Ons-FDHILA.docx) | Rapport du projet |
+| [presentation/PLAN-PRESENTATION.md](CoWorkTN-Presentation-Ons-FDHILA.pptx) | Plan de la soutenance |
 
 ## Tests
 
