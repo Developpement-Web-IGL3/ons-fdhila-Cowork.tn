@@ -74,12 +74,90 @@ origine du tarif (**réel** ou **estimé**). Voir [docs/DONNEES-SALLES.md](docs/
 Une base créée avec l'ancienne version est **migrée automatiquement** (mêmes id, réservations conservées). Pour repartir de zéro : `docker compose down -v`.
 Le dossier `tools/generer-donnees-salles/` régénère les 50 illustrations (`node images.js <dossier>`).
 
-## Salles réelles et tarifs
+## Démonstration de l'application
 
-Chaque salle porte : espace de coworking, zone, ville, quartier, adresse, courte description, coordonnées, image propre et
-origine du tarif (**réel** ou **estimé**). Voir [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md).
-Une base créée avec l'ancienne version est **migrée automatiquement** (mêmes id, réservations conservées). Pour repartir de zéro : `docker compose down -v`.
-Le dossier `tools/generer-donnees-salles/` régénère les 50 illustrations (`node images.js <dossier>`).
+Cette partie présente les principales pages de CoWorkTN et leur utilisation.
+
+### 1. Liste des salles
+
+![Liste des salles](docs/demo-01-liste-salles.png)
+
+Page d'accueil : elle affiche les 50 salles de coworking issues d'espaces réels (Grand Tunis, Sousse, Sfax, Monastir).
+
+- **Filtrer** par zone (puces Grand Tunis, Sousse, Sfax, Monastir), par type de salle et par capacité minimale.
+- **Rechercher** par nom, quartier ou espace.
+- **Trier** par prix croissant ou décroissant, ou par capacité.
+- **Agir** : « Détails » ouvre la fiche de la salle, « Réserver » mène au formulaire.
+
+### 2. Détail d'une salle
+
+![Détail d'une salle](docs/demo-02-detail-salle.png)
+
+Fiche complète avant de réserver :
+
+- prix à l'heure et origine du tarif (badge vert = tarif **réel**, sinon tarif **estimé**) ;
+- capacité, type, quartier et équipements ;
+- description du lieu et prix publics de l'espace ;
+- carte et bouton « Itinéraire » vers Google Maps ;
+- bouton « Réserver cette salle » (une connexion est demandée).
+
+### 3. Réservation
+
+![Réservation](docs/demo-03-reservation.png)
+
+Formulaire protégé (connexion obligatoire) qui calcule le prix en direct :
+
+1. choisir la date (les dates passées sont refusées) ;
+2. saisir l'heure de début et de fin (durée minimale d'une heure, fin après le début) ;
+3. consulter les créneaux déjà pris : un créneau ne peut pas en chevaucher un autre ;
+4. confirmer : le total apparaît dans le récapitulatif.
+
+Exemple : 3 h × 25 TND = 75 TND ; avec l'abonnement Pro (−30 %), le total est de 52,50 TND.
+
+### 4. Mes réservations
+
+![Mes réservations](docs/demo-04-mes-reservations.png)
+
+Suivi des réservations du membre connecté :
+
+- statut avec un badge coloré (confirmée, en attente, annulée) ;
+- modification ou annulation possible, sauf pour une réservation déjà annulée ou passée ;
+- total des réservations non annulées affiché en bas du tableau.
+
+### 5. Abonnements
+
+![Abonnements](docs/demo-05-abonnements.png)
+
+Présentation des trois formules, qui donnent une réduction sur chaque réservation :
+
+| Formule | Prix / mois | Réduction |
+|---|---|---|
+| Basic | 49 TND | 10 % |
+| Pro | 129 TND | 30 % |
+| Premium | 249 TND | 50 % |
+
+Formule de calcul : `prix = durée (h) × tarif horaire × (1 − réduction)`.
+
+### 6. Espace administrateur
+
+![Espace administrateur](docs/demo-06-admin-salles.png)
+
+Accessible uniquement au rôle `admin` (protégé par `roleGuard`) ; le lien « Admin » apparaît dans la barre de navigation.
+
+- onglets **Salles**, **Abonnements** et **Réservations** ;
+- ajout et modification via un formulaire validé avant envoi ;
+- suppression avec demande de confirmation.
+
+### Parcours de test
+
+| Étape | Action |
+|---|---|
+| 1. Connexion membre | `sarra@example.tn` / `Membre123!` (abonnée Pro) |
+| 2. Trouver une salle | Zone Grand Tunis, puis « 5B Coworking 1.0 — Salle de réunion » |
+| 3. Réserver | Date future, 10h00 à 13h00 : total 52,50 TND |
+| 4. Vérifier | Dans « Mes réservations », la ligne apparaît en « Confirmée » |
+| 5. Espace admin | `admin@coworktn.tn` / `Admin123!`, onglet Réservations |
+
 
 ## Comptes de démonstration
 
