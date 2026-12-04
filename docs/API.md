@@ -1,6 +1,6 @@
 # API REST de CoWorkTN
 
-La documentation interactive est disponible sur Swagger : [indiquez l'adresse].
+La documentation interactive est disponible sur Swagger : http://localhost:5000/swagger
 
 ## Authentification
 | Méthode | Route | Description |
