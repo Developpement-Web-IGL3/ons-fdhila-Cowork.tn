@@ -106,7 +106,6 @@ gestion centralisée des erreurs · validations côté client et côté serveur 
 | Document | Contenu |
 |---|---|
 | [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md) | Les 50 salles réelles, sources, règles de tarif |
-| [docs/DONNEES-SALLES.md](docs/DONNEES-SALLES.md) | Les 50 salles réelles, sources, règles de tarif |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, base de données, organisation du code |
 | [docs/API.md](docs/API.md) | Routes de l'API REST |
 | [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md) | Utilisation de l'application |
