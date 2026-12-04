@@ -111,7 +111,7 @@ gestion centralisée des erreurs · validations côté client et côté serveur 
 | [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md) | Utilisation de l'application |
 | [docs/DOCKER.md](docs/DOCKER.md) | Explication des fichiers Docker |
 | [docs/DEMARRAGE-SANS-DOCKER.md](docs/DEMARRAGE-SANS-DOCKER.md) | Lancement avec npm |
-| [Endpoints Swagger](http://localhost:3000/api-docs) | Documentation interactive de l'API |
+| [Endpoints Swagger](http://localhost:5000/swagger) | Documentation interactive de l'API |
 | [Rapport du projet](Rapport-CoWorkTN-Ons-FDHILA.docx) | Rapport du projet |
 | [Présentation de la soutenance](CoWorkTN-Presentation-Ons-FDHILA.pptx) | Support de la soutenance |
 
