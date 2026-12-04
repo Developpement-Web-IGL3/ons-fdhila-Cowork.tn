@@ -115,6 +115,34 @@ gestion centralisée des erreurs · validations côté client et côté serveur 
 | [Rapport du projet](Rapport-CoWorkTN-Ons-FDHILA.docx) | Rapport du projet |
 | [Présentation de la soutenance](CoWorkTN-Presentation-Ons-FDHILA.pptx) | Support de la soutenance |
 
+### Capture de Swagger UI
+
+L'API est documentée avec Swagger UI, accessible sur http://localhost:5000/swagger.
+
+**Vue d'ensemble de l'API**
+
+![Vue d'ensemble de Swagger UI](docs/01-endpoints.png)
+
+**Exemple de route GET : liste des abonnements**
+
+![GET /api/abonnements](docs/02-endpoints.png)
+
+**Exemple de route POST : création d'une formule (corps de requête et codes de réponse)**
+
+![POST /api/abonnements](docs/03-endpoints.png)
+
+**Routes des réservations et de l'authentification**
+
+![Routes réservations et authentification](docs/04-endpoints.png)
+
+**Routes des membres et schémas**
+
+![Routes membres et schémas](docs/05-endpoints.png)
+
+**Schémas de données (Salle, Abonnement, Membre, Reservation...)**
+
+![Schémas Swagger](docs/06-endpoints.png)
+
 ## Tests
 
 ```bash
